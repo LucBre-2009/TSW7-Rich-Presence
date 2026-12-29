@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TSW Discord Rich Presence</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="eyebrow">TRAIN SIM WORLD 7</p><h1 id="title">Discord Rich Presence</h1></div>
+      <select id="language" aria-label="Language"><option value="de">Deutsch</option><option value="en">English</option></select>
+    </header>
+    <section class="intro"><h2 id="welcome">Einmal einrichten, dann losfahren.</h2><p id="intro">Der CommAPI-Schlüssel von Train Sim World wird automatisch erkannt. Deine Zugangsdaten bleiben nur auf diesem Computer.</p></section>
+    <section class="api-card" id="apiCard"><span class="dot" id="apiDot"></span><div><strong id="apiTitle">CommAPI wird geprüft …</strong><p id="apiPath"></p></div></section>
+    <form id="settingsForm">
+      <label><span id="discordLabel">Discord Application ID</span><input id="discordAppId" autocomplete="off" required placeholder="123456789012345678" /></label>
+      <p class="hint" id="hint">Diese drei Angaben musst du nur einmal eintragen.</p>
+      <div class="buttons"><button type="submit" class="primary" id="startButton">Rich Presence starten</button><button type="button" class="secondary" id="stopButton">Stoppen</button></div>
+    </form>
+    <section class="status"><strong id="statusTitle">Status</strong><p id="statusText" aria-live="polite">Bereit zur Einrichtung.</p></section>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>

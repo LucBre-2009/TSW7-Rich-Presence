@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+out/
+release/
+*.exe
+*.dll
+*.log
+.env
+config.json

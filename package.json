@@ -1,0 +1,22 @@
+{
+  "name": "tsw7-discord-rpc",
+  "version": "1.0.0",
+  "description": "Desktop Discord Rich Presence for Train Sim World 7 using the TSW Comm API.",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "rpc": "node index.js"
+  },
+  "author": "Scheinheilig",
+  "license": "MIT",
+  "dependencies": {
+    "discord-rpc": "^4.0.1",
+    "dotenv": "^16.4.5",
+    "electron": "37.10.3",
+    "fs-extra": "^11.2.0",
+    "node-fetch": "^2.7.0"
+  },
+  "allowScripts": {
+    "electron@37.10.3": true
+  }
+}
