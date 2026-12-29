@@ -1,10 +1,12 @@
 node_modules/
+release/
 dist/
 build/
-out/
-release/
+*.msi
 *.exe
 *.dll
 *.log
 .env
-config.json
+settings.json
+.DS_Store
+Thumbs.db

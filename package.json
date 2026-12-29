@@ -5,7 +5,8 @@
   "main": "electron-main.js",
   "scripts": {
     "start": "electron .",
-    "rpc": "node index.js"
+    "rpc": "node index.js",
+    "package:win": "npx --yes electron-builder --win dir --x64"
   },
   "author": "Scheinheilig",
   "license": "MIT",
@@ -18,5 +19,31 @@
   },
   "allowScripts": {
     "electron@37.10.3": true
+  },
+  "productName": "TSW7 Rich Presence",
+  "build": {
+    "appId": "com.lucbre.tsw7richpresence",
+    "productName": "TSW7 Rich Presence",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "**/*",
+      "!release/**",
+      "!.git/**",
+      "!node_modules/.cache/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/tsw7-rich-presence.ico"
+    },
+    "npmRebuild": false
   }
 }

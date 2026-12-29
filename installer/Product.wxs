@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="TSW7 Rich Presence"
+           Manufacturer="LucBre-2009"
+           Version="1.0.0"
+           UpgradeCode="9D4A2A3B-2E41-4A92-A7E7-7A80A14B1D92"
+           Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of TSW7 Rich Presence is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon" SourceFile="..\assets\tsw7-rich-presence.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+    <UIRef Id="WixUI_InstallDir" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="TSW7 Rich Presence" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="TSW7 Rich Presence" />
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="MainFeature" Title="TSW7 Rich Presence" Level="1">
+      <ComponentGroupRef Id="ApplicationFiles" />
+      <ComponentRef Id="MainExecutableShortcuts" />
+      <ComponentRef Id="ProgramMenuCleanup" />
+    </Feature>
+  </Package>
+
+  <Fragment>
+    <DirectoryRef Id="INSTALLFOLDER">
+      <Component Id="MainExecutableShortcuts" Guid="*">
+        <File Id="MainExecutable" Source="$(var.PublishDir)TSW7 Rich Presence.exe" KeyPath="yes">
+          <Shortcut Id="DesktopShortcut" Directory="DesktopFolder" Name="TSW7 Rich Presence" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+          <Shortcut Id="StartMenuShortcut" Directory="ApplicationProgramsFolder" Name="TSW7 Rich Presence" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+        </File>
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="ApplicationProgramsFolder">
+      <Component Id="ProgramMenuCleanup" Guid="*">
+        <RemoveFolder Id="RemoveProgramMenuFolder" On="uninstall" />
+        <RegistryValue Root="HKLM" Key="Software\LucBre-2009\TSW7RichPresence" Name="Installed" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <ComponentGroup Id="ApplicationFiles" Directory="INSTALLFOLDER">
+      <Files Include="$(var.PublishDir)**" Exclude="$(var.PublishDir)TSW7 Rich Presence.exe" />
+    </ComponentGroup>
+  </Fragment>
+</Wix>
