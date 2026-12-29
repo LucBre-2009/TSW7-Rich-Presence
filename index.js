@@ -21,10 +21,6 @@ const MENU_LOCATION = '__MENU__';
 // Discord Rich Presence Buttons
 const PRESENCE_BUTTONS = [
   {
-    label: 'TSW7 Wiki',
-    url: 'https://trainsimworld.fandom.com/wiki/Train_Sim_World_7'
-  },
-  {
     label: 'Get Rich Presence for TSW7 here',
     url: 'https://github.com/LucBre-2009/TSW7-Rich-Presence'
   }
